@@ -1,98 +1,316 @@
-Practical 1: FTK IMAGE
-1. Download and install FTK Imager from the official Exterro website.
-2.Open The FTK
-3. Go to File → Create Disk Image.
-4. Select the Logical Drive
-5. Select the Drive path next Choose the specific source drive from the list and click Finish.
-6. Click Add
-7.choose RAW (dd).
-8. Enter case details.
-8. Choose a destination folder and Finish
-9.Ensure Verify images after they are created is checked
-10. Open FTK Imager.
-11. Go to File → Image Mounting.
-12. Click Browse and select the forensic image file.
-13. Choose the Mount Type Logical.
-14. Click Mount.
-15. Browse the mounted drive to view its files and folders as read-only evidence.
-16. When finished, return to Image Mounting and click Unmount to safely detach the image
+Practical 1: FTK Imager
+Download and install FTK Imager (Exterro website)
+Open FTK Imager
+File → Create Disk Image
+Select Logical Drive
+Select the source drive → Finish
+Click Add
+Choose RAW (dd)
+Enter case details
+Choose a destination folder → Finish
+Check that "Verify images after they are created" is ticked → Start
+File → Image Mounting
+Browse → select the image file
+Mount Type: Logical
+Click Mount
+Browse the mounted drive (read-only)
+Image Mounting → Unmount
+==========================================
+Practical 2: File System [NTFS / FAT32]
+Open This PC / Disk Management
+Right-click Local Disk (C:)
+Properties
+General tab → File system
 
-Practical 2: Checking the File System of a Drive[NTFS or FAT32]
-Method 1: Using File Explorer
-1. Open This PC in Disk management.
-2. Right-click on Local Disk (C:) (or the drive to be checked).
-3. Select Properties.
-4. On the General tab, look at the File system field to see the format in use (for example, NTFS).
-Practical 2.1: Viewing NTFS MACB Timestamps
-1. Open Command Prompt
-2. dir /T:C [Creation]
-3. dir /T:W [Written]
-4. dir /T:A [Accessed]
-Practical 2.2: Viewing the NTFS USN Journal
-1. Open Command Prompt as Administrator.
-2. fsutil usn queryjournal C:
-3. fsutil usn readjournal C:
+Practical 2.1: MACB Timestamps
+Open CMD
+dir /T:C [Creation]
+dir /T:W [Written]
+dir /T:A [Accessed]
 
-Practical 3:Checking Evidence Integrity Using MD5
-1. https://md5file.com/calculator
-2. Create a Doc File .
-3. Upload this file in web[md5file.com]
-4. Minore change of this file
-5. Reupload this file in web[md5file.com]
-6. Check MD5, SHA-256, and SHA-512
-
-Practical 4: DUMP IT
-0. Make Folder name Memory_Forensic
-1. Download Magnet DumpIt [https://www.magnetforensics.com/resources/magnet-dumpit-for-windows/]
-2. extract then change folder name to Magnet_Dumpit
-3. Go extracts ->go X64->Run DumpIt.exe
-4. Auto open in CMD click Y and copy the Destination Path
-4. After Y Auto generated dump file
-5. Download Volatility 3 Github: https://github.com/volatilityfoundation/volatility3
-6. Extract the ZIP then put in Memory_Forensic folder
-7. go to Magnet_Dumpit Ctrl+X the .dmp file put in Memory_Forensic folder
-8. Now in Memory_Forensic folder have two folder one file [Magnet_Dumpit, volatility3, .dmp]
-9. one more file make in Memory_Forensic called training_malware.py [IF THEY WANT MALWARE]
-Import time import os print("TRAINING MALWARE SIMULATION")
+Practical 2.2: USN Journal
+Open CMD as Administrator
+fsutil usn queryjournal C:
+fsutil usn readjournal C:
+==========================================
+Practical 3: Evidence Integrity (MD5)
+Open https://md5file.com/calculator
+Create a doc file
+Upload it
+Make a small change to the file
+Upload it again
+Compare MD5, SHA-256 and SHA-512 (they change)
+==========================================
+Practical 4: DumpIt + Volatility
+Make a folder named Memory_Forensic
+Download Magnet DumpIt
+Extract it → rename the folder to Magnet_Dumpit
+Open x64 → run DumpIt.exe (as Admin)
+CMD opens → press Y → copy the destination path
+The dump file is generated
+Download Volatility 3 from GitHub
+Extract the ZIP → put it in Memory_Forensic
+Cut (Ctrl+X) the .dmp file from Magnet_Dumpit → paste it in Memory_Forensic
+Memory_Forensic now has: Magnet_Dumpit, volatility3, .dmp
+(If asked for malware) make training_malware.py:
+python
+import time
+import os
+print("TRAINING MALWARE SIMULATION")
 print("This program is harmless.")
 print("PID:", os.getpid())
 while True:
-time.sleep(10)
-Open Memory_Forensic in CMD run python training_malware.py
-10.open the volatility3 folder in CMD
-11.Commands:
- dir vol.py
- python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.info
- python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.pslist
- python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.psscan
- python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.pstree
- python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.netscan [pip install pefile pycryptodome ]
- python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.cmdline
- python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.dlllist --pid 11740 [in this take PID what you want to investigate]
- python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.malfind
- python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.svcscan
-12.python vol.py -f " C:\Memory_Forensic\filename.dmp" windows.info> "path\where\to\save \info.txt" 2>&1 [Exporting Volatility Analysis
-Output for Reporting]
-[
-IF have error in belows command THEN run that command in CMD
+    time.sleep(10)
+In CMD: python training_malware.py (run it before taking the dump)
+Open the volatility3 folder in CMD
+Commands:
+dir vol.py
+python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.info
+python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.pslist
+python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.psscan
+python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.pstree
+pip install pefile pycryptodome
+python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.netscan
+python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.cmdline
+python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.dlllist --pid 11740
+python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.malfind
+python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.svcscan
+Export the output:
+python vol.py -f "C:\Memory_Forensic\filename.dmp" windows.info > "C:\Memory_Forensic\info.txt" 2>&1
+
+[If you get a proxy error, run:]
+
 set HTTP_PROXY=http://192.168.10.253:808
 set HTTPS_PROXY=http://192.168.10.253:808
-]
+==========================================
+Practical 5: Autopsy
+Download and install Autopsy
+Create New Case → add information → Next
+Optional information → Manage Organization
+Add new organization → OK → select it → Close → Finish
+Host: "Generate new host name based on data source name" → Next
+Select Local Disk
+Select the disk → Next → Finish
+Deleted Files → All → right-click → Extract File → select path → OK
+==========================================
+Practical 6: Wireshark
+Install Wireshark
+Start the Wi-Fi interface capture
+Open http://zero.webappsecurity.com/login.html in a new tab
+Log in on the site
+Stop the capture → filter http
+Follow → TCP Stream → see the username/password
+==========================================
+Practical 7: DIVA APK
+Downloads (4 files)
+7-Zip → https://www.7-zip.org/download.html (7z2603-x64.exe)
+apktool.bat → https://apktool.org/docs/install
+apktool_3.0.3.jar → https://bitbucket.org/iBotPeaches/apktool/downloads/
+diva-beta.tar.gz → https://payatu.com/wp-content/uploads/2016/01/diva-beta.tar.gz
+---------------
+Folder Setup
+Make a folder named APK_Practical.
+Inside it, make 5 folders:
+01_Original
+02_Working_Copy
+03_Extracted
+04_Results
+Tool
+Put apktool.bat and apktool_3.0.3.jar directly in APK_Practical.
+Move 7z2603-x64.exe into Tool, then install it.
+---------------
+Extract the APK
+Put diva-beta.tar.gz in 01_Original.
+Right-click it → 7-Zip → Extract Here. This gives a .tar file.
+Right-click the .tar → 7-Zip → Extract Here. This gives diva-beta.apk.
+---------------
+Check the Folder
+Open APK_Practical in CMD (type cmd in the address bar).
+Path\APK_Practical> dir * apk
+30-09-2026  12:20    <DIR>          .
+30-09-2026  12:20    <DIR>          ..
+30-09-2026  12:16    <DIR>          01_Original
+30-09-2026  12:08    <DIR>          02_Working_Copy
+30-09-2026  12:08    <DIR>          03_Extracted
+30-09-2026  12:09    <DIR>          03_Results
+30-09-2026  11:57             2,386 apktool.bat
+30-09-2026  11:59        15,478,013 apktool_3.0.3.jar
+30-09-2026  12:03         1,215,232 diva-beta.tar.gz
+30-09-2026  12:19               193 Steps.txt
+30-09-2026  12:10    <DIR>          Tool
+---------------
+Hash the Original APK
+Open 01_Original in CMD:
+Path\APK_Practical\01_Original> certutil -hashfile diva-beta.apk SHA256
+Output:
+SHA256 hash of diva-beta.apk:
+5cefc51fce9bd760b92ab2340477f4dda84b4ae0c5d04a8c9493e4fe34fab7c5
+CertUtil: -hashfile command completed successfully.
+In 04_Results, make SHA256_Hash.txt and paste the hash into it.
+---------------
+Check Java and Apktool
+Check that Java is installed:
+java --version
+Check Apktool:
+Path\APK_Practical> apktool.bat --version
+Output: 3.0.3
+---------------
+Make a Working Copy
+Copy the APK into the working folder:
+Path\APK_Practical> copy "Path\APK_Practical\01_Original\diva-beta.apk" "Path\APK_Practical\02_Working_Copy\diva-beta_working.apk"
+Output: 1 file(s) copied.
+Decode the APK
+---------------
+Run Apktool on the working copy:
+Path\APK_Practical> apktool.bat d "Path\APK_Practical\02_Working_Copy\diva-beta_working.apk" -o "Path\APK_Practical\03_Extracted\diva_decoded"
+Output:
+I: Using Apktool 3.0.3 on diva-beta_working.apk with 4 threads
+I: Loading resource table
+I: Baksmaling classes.dex
+I: Decoding value resources
+I: Loading resource table from file: ...\apktool\framework\1.apk
+I: Decoding file resources
+I: Generating values XMLs
+I: Decoding AndroidManifest.xml with resources
+I: Copying original files
+I: Copying lib
+I: Copying unknown files
+---------------
+Read the Manifest
+Open the manifest:
+Path\APK_Practical> notepad "Path\APK_Practical\03_Extracted\diva_decoded\AndroidManifest.xml"
+In 04_Results, make Manifest_Info.txt and write these fields into it:
+Package        : jakhar.aseem.diva
+Version Name   : 6.0-2166767
+Version Code   : 23
+uses-permission: android.permission.WRITE_EXTERNAL_STORAGE
+                 android.permission.READ_EXTERNAL_STORAGE
+                 android.permission.INTERNET
+---------------
+For Login Credential
+Open CMD:
+path\APK_Practical
+findstr /s /I /n /c:”API User name” /c:”API password” /c:”login” /c:”INSERT INTO sqliuser” “Path\APK_Practical\03_Extracted\diva_decoded\smali\jakhar\aseem\diva\*.smali” > “path\APK_Practical\03_Results\DIVA_LOGIN_CREDENTIALS.txt”
+---------------
+For SQL Data
+Open CMD:
+path\APK_Practical
+findstr /s /i /n /c:"SQLiteDatabase" /c:"openOrCreateDatabase" /c:"CREATETABLE" " path\APK_Practical\03_Extracted\diva_decoded\smali\jakhar\aseem\diva*.smali"> path\APK_Practical\03_Results\SQLite_Analysis.txt"
+---------------
 
-Practical 5: Creating and Analyzing a Disk Forensic Image Using Autopsy
-1. Download and install Autopsy from the official website (https://www.autopsy.com/).
-2. Create New Case[Add Information]-> Next
-3. Optional information pop up -> click -> manage Organization-> finish
-4. Add new organization -> click -> ok -> organization select -> close -> finish
-5. Select host : generate new host name based on data source name [select]-> Next
-6. Select Local host
-7. Select Disk and click next -> finish
-8. Recover delete file -> all file -> right click -> Extract file -> select path -> ok
-
-Practical 6 : Network Forensics — Analyzing a PCAP File Using Wireshark
-1. https://www.wireshark.org/
-2. Wi fi start
-3. http://zero.webappsecurity.com/login.html
-4. select a this web and new tab past
-5. login this website
-6. capture the port [http]
+==========================================
+Practical 8: Cloud Forensics
+Make folder Cloud_Forensics → Evidence, Results, Screenshots
+Open drive.google.com → screenshot
+Open Gmail → screenshot
+Ctrl+H → find drive.google.com and mail.google.com → note date and time
+Ctrl+J → note the download's filename, source, date and time
+Open CMD in Screenshots:
+certutil -hashfile s1-Drive.png SHA256
+Save the hashes in Results
+Make Cloud_Forensics_Report.txt
+==========================================
+Practical 9: Email Header
+Open Gmail → open an email
+⋮ → Show original
+Note From, To, Date, Subject, Message-ID, Received
+Check SPF / DKIM / DMARC → PASS or FAIL
+Copy the header → paste it into mxtoolbox.com/EmailHeaders.aspx or mha.azurewebsites.net
+Check the IP on the MXToolbox blacklist and abuseipdb.com
+Screenshot → Email_Header_Evidence.png
+Make Email_Forensics_Report.txt
+==========================================
+Practical 10: Log Triage
+Open Colab → upload login_log_dataset.csv
+Run:
+from google.colab import files
+uploaded = files.upload()
+import pandas as pd
+df = pd.read_csv("AI_Forensic_Analysis.csv")
+df.head(10)
+from sklearn.ensemble import IsolationForest
+features = ["Login_Hour",
+    	      "Failed_Attempts",
+    	      "Login_Frequency"]
+X = df[features]
+model = IsolationForest(
+    contamination=0.30,
+    random_state=42)
+df["Prediction"] = model.fit_predict(X)
+df["Status"] = df["Prediction"].map({1: "Normal", -1: "Anomaly"})
+print("Login Anomaly Detection Result")
+print("--------")
+print(df[
+    [ "User",
+        "Login_Hour",
+        "Failed_Attempts",
+        "Login_Frequency",
+        "Prediction",
+        "Status"]])
+==========================================
+Practical 11: Media Forensics (SHA-256)
+import hashlib
+from google.colab import files
+uploaded = files.upload()
+filename = next(iter(uploaded))
+with open(filename, "rb") as f:
+    file_hash = hashlib.sha256(f.read()).hexdigest()
+print("File Name:", filename)
+print("SHA-256 Hash:", file_hash)
+==========================================
+Practical 12: ELA
+# Practical : Diffrence between real img and fack img and show the hidden data if any
+from PIL import Image, ImageChops, ImageEnhance
+from google.colab import files
+uploaded = files.upload()
+filename = next(iter(uploaded))
+img = Image.open(filename).convert("RGB")
+img.save("reserved.jpg",quality=50)
+resaved = Image.open("reserved.jpg")
+ela =ImageChops.difference(img,resaved)
+ela = ImageEnhance.Brightness(ela).enhance(10)
+display(ela)
+# Practical : Diffrence between real img and fack img and show the hidden data if any
+from PIL import Image, ImageChops, ImageEnhance
+from google.colab import files
+from matplotlib import pyplot as plt
+uploaded = files.upload()
+filename = next(iter(uploaded))
+img = Image.open(filename).convert("RGB")
+img.save("reserved.jpg",quality=90)
+resaved = Image.open("reserved.jpg")
+ela =ImageChops.difference(img,resaved)
+ela = ImageEnhance.Brightness(ela).enhance(10)
+plt.figure(figsize=(10,4))
+plt.subplot(1,2,1)
+plt.imshow(img)
+plt.title("Original Image")
+plt.axis("off")
+plt.subplot(1,2,2)
+plt.imshow(ela)
+plt.title("ELA Image")
+plt.axis("off")
+plt.show()
+==========================================
+Practical 13: Deepfake Detection (Decision Tree)
+from sklearn.tree import DecisionTreeClassifier
+X= [[0,0],[0,1],[1,0],[1,1],[0,0],[1,1]]
+y = [0,0,0,1,0,1]
+model = DecisionTreeClassifier()
+model.fit(X,y)
+prediction = model.predict([[1,1]])
+if prediction[0] == 1:
+  print("Potentially Manipulated")
+else:
+  print("Classified as Real")
+==========================================
+Practical 14: Forensic Timeline
+import pandas as pd
+data = {
+    "Time": ["09:25", "09:10", "09:30", "09:20"],
+    "Event": ["Files Copied", "User Login", "Network Upload", "File Access"]
+}
+df = pd.DataFrame(data)
+df = df.sort_values("Time")
+print("Forensic Timeline")
+print(df.to_string(index=False))
